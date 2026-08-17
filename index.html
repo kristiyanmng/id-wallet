@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="bg">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+  <meta name="theme-color" content="#0b0c10">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="ID Wallet">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <link rel="stylesheet" href="styles.css">
+  <title>ID Wallet</title>
+</head>
+<body>
+  <main class="app">
+    <header>
+      <div>
+        <div class="eyebrow">PRIVATE DOCUMENT VAULT</div>
+        <h1>ID Wallet</h1>
+      </div>
+      <button id="lockBtn" class="iconBtn" aria-label="Заключи">🔒</button>
+    </header>
+
+    <section id="locked" class="panel">
+      <div class="lockIcon">🪪</div>
+      <h2>Твоите документи. Само на устройството.</h2>
+      <p id="lockText">Създай код за отключване. Данните се криптират локално.</p>
+      <input id="pin" type="password" inputmode="numeric" autocomplete="off" placeholder="Код (минимум 6 цифри)" maxlength="12">
+      <button id="unlockBtn" class="primary">Отключи / Създай</button>
+      <p class="tiny">Това не е официален държавен Digital ID и не заменя физически документ.</p>
+    </section>
+
+    <section id="wallet" class="hidden">
+      <div class="toolbar">
+        <button id="addBtn" class="primary">＋ Добави документ</button>
+        <button id="exportBtn" class="secondary">Архив</button>
+      </div>
+      <div id="cards" class="cards"></div>
+      <div id="empty" class="empty">
+        <div class="emptyIcon">🪪</div>
+        <h3>Няма добавени документи</h3>
+        <p>Добави лична карта, паспорт, книжка или друг документ.</p>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="docDialog">
+    <form method="dialog" id="docForm">
+      <div class="dialogHead">
+        <h2 id="dialogTitle">Добави документ</h2>
+        <button value="cancel" class="iconBtn">✕</button>
+      </div>
+
+      <label>Тип
+        <select id="type">
+          <option>Лична карта</option>
+          <option>Паспорт</option>
+          <option>Шофьорска книжка</option>
+          <option>Разрешение за пребиваване</option>
+          <option>Здравна карта</option>
+          <option>Друг документ</option>
+        </select>
+      </label>
+      <label>Име на притежателя<input id="holder" required></label>
+      <label>Номер на документа<input id="number" required autocomplete="off"></label>
+      <div class="grid2">
+        <label>Издаден на<input id="issued" type="date"></label>
+        <label>Валиден до<input id="expiry" type="date"></label>
+      </div>
+      <label>Издаден от<input id="issuer"></label>
+      <label>Бележка<textarea id="notes" rows="3"></textarea></label>
+      <label>Снимка отпред<input id="front" type="file" accept="image/*" capture="environment"></label>
+      <label>Снимка отзад<input id="back" type="file" accept="image/*" capture="environment"></label>
+
+      <div class="actions">
+        <button value="cancel" class="secondary">Отказ</button>
+        <button id="saveBtn" value="default" class="primary">Запази</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="viewDialog">
+    <div class="dialogHead">
+      <h2 id="viewTitle">Документ</h2>
+      <button id="closeView" class="iconBtn">✕</button>
+    </div>
+    <div id="viewBody"></div>
+    <div class="actions">
+      <button id="deleteBtn" class="danger">Изтрий</button>
+      <button id="editBtn" class="secondary">Редактирай</button>
+    </div>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>
